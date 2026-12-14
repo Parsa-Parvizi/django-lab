@@ -78,7 +78,9 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'video_studio_1000.sqlite3',
-        'OPTIONS': 'timeout: 20'
+        "OPTIONS": {
+            "timeout": 5.0,
+        },
     }
 }
 
