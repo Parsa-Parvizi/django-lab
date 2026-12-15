@@ -39,6 +39,12 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'labcore',
+    'accounts',
+    'wallet',
+    'reports',
+    'tickets',
+    'bookings',
+    'inventory',
 ]
 
 MIDDLEWARE = [
