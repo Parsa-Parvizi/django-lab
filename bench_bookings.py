@@ -33,6 +33,10 @@ def benchmark_endpoint(
     previous_debug = settings.DEBUG
     settings.DEBUG = True
 
+    # Allow Django's test client host during local benchmarking
+    if "testserver" not in settings.ALLOWED_HOSTS:
+        settings.ALLOWED_HOSTS = [*settings.ALLOWED_HOSTS, "testserver"]
+        
     client = Client()
     request_headers = headers or {}
 
@@ -90,9 +94,9 @@ def print_result(result: dict[str, float | int]) -> None:
 
 
 def main() -> None:
-    # Update these URLs to match your bookings routes
-    before_url = os.getenv("BENCH_BEFORE_URL", "/api/bookings/unoptimized/")
-    after_url = os.getenv("BENCH_AFTER_URL", "/api/bookings/optimized/")
+    # Leading slash is required for Django test Client paths
+    before_url = os.getenv("BENCH_BEFORE_URL", "/api/bookings/result/")
+    after_url = os.getenv("BENCH_AFTER_URL", "/api/bookings/result/")
     runs = int(os.getenv("BENCH_RUNS", "20"))
 
     headers: dict[str, str] = {}

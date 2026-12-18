@@ -1,7 +1,8 @@
 from django.urls import path
-from .api.views import *
+from .api import views as api_views
+
 
 urlpatterns = [
-    path("api/result", book_list_unoptimized, name="list_unoptimized"),
-    # path("api/result", book_list_optimized, name="list_optimized")
+    path("result/", api_views.book_list_unoptimized, name="list_unoptimized"),
+    path("result-optimized/", api_views.book_list_optimized, name="list_optimized"),
 ]
