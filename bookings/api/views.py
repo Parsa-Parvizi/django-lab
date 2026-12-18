@@ -1,3 +1,9 @@
 from django.shortcuts import render
 
-# Create your views here.
+
+def book_list_unoptimized(request):
+    pass
+
+
+def book_list_optimized(request):
+    pass
